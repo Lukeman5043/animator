@@ -1,0 +1,255 @@
+/* All styling for the Animator app. The .gleam files only attach class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* A small emoji button (the code pane's collapse toggle, and the playback
+   controls once they exist). */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+/* The interpreter's List(Path) (or its error), shown as text before the
+   animation pane is built. */
+.output {
+  align-self: stretch;
+  margin: 0;
+  padding: 16px;
+  overflow: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #cfe3ff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+/* Leave room for the reveal button, which only overlays this pane while the
+   code column is hidden. */
+.app.code-hidden .output { padding-top: 48px; }
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
+.drawing-pane { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 12px 16px; background: #1a1a3e; border-bottom: 1px solid #3a3a5e; }
+.controls label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.controls select { max-width: 220px; background: #0f0f1e; color: #e8d8b0;
+  border: 1px solid #4a4a8a; border-radius: 4px; padding: 6px; }
+.controls input { accent-color: #89ddff; }
+.error { position: absolute; bottom: 16px; left: 16px; right: 16px;
+  max-height: 40%; border: 1px solid #ad6273; border-radius: 6px;
+  background: #271724; color: #ffd2dc; }
+
+/* Bouquet studio: warm paper, botanical ink, and a quiet control sidebar. */
+.workspace-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid #3a3a5e; }
+.workspace-name { font-size:10px; letter-spacing:.16em; }
+.workspace-tabs { display:flex; gap:4px; }
+.workspace-tab { border:1px solid transparent; background:transparent; color:inherit; padding:8px 12px; border-radius:20px; cursor:pointer; font:inherit; font-size:12px; }
+.workspace-tab[aria-pressed="true"] { border-color:currentColor; }
+.bouquet-mode { background:#f9f6ee; color:#344738; }
+.bouquet-mode .code-col { display:none; }
+.bouquet-panel { width:310px; flex-shrink:0; padding:24px 28px; overflow-y:auto; border-right:1px solid #dfdfcf; background:#f1f0e6; }
+.atelier-mark { color:#9d705f; font-size:38px; line-height:1; margin-bottom:18px; }
+.eyebrow { font-size:9px; letter-spacing:.2em; color:#74816d; margin-bottom:14px; }
+.bouquet-panel h1 { font:36px/1.12 Georgia,serif; font-weight:normal; letter-spacing:-1.2px; }
+.bouquet-panel h1 em { color:#997061; font-weight:normal; }
+.atelier-intro { font-size:12px; color:#727c6e; line-height:1.7; margin:18px 0 26px; }
+.flower-label { display:flex; flex-direction:column; gap:9px; font-size:12px; }
+.flower-label select { padding:12px; border:1px solid #cbcebb; background:#faf8ef; border-radius:7px; color:#344738; font:14px Georgia,serif; width:100%; }
+.bouquet-slider { display:block; margin-top:24px; }
+.slider-heading { display:flex; align-items:center; justify-content:space-between; font-size:12px; margin-bottom:10px; }
+.slider-heading strong { font:20px Georgia,serif; }
+.bouquet-slider input { width:100%; accent-color:#6b805d; cursor:pointer; }
+.slider-limits { display:block; text-align:right; font-size:10px; color:#818a77; margin-top:5px; }
+.palette-preview { display:flex; gap:7px; margin:13px 0 26px; }
+.color-swatch { display:block; height:17px; width:17px; border-radius:50%; box-shadow:inset 0 0 0 1px #0000000d; }
+.bloom-button { width:100%; border:0; border-radius:6px; background:#435b43; padding:14px; color:#fffdf5; font:14px Georgia,serif; cursor:pointer; }
+.bloom-button:hover { background:#314a34; }
+.atelier-note { font:11px/1.7 system-ui,sans-serif; color:#78816f; margin-top:16px; }
+.bouquet-mode .workspace-bar { border-color:#e0e1d3; padding:18px 26px; }
+.bouquet-mode .workspace-name { color:#78816f; }
+.bouquet-mode .workspace-tab[aria-pressed="true"] { background:#e6eadc; border-color:#d4dbc8; }
+.bouquet-mode .controls { background:transparent; border:0; padding:12px 26px; justify-content:flex-end; gap:10px; }
+.bouquet-mode .controls .code-only { display:none; }
+.bouquet-mode .controls label { flex-direction:row; align-items:center; gap:14px; color:#76816b; font-size:11px; }
+.bouquet-mode .controls input { accent-color:#738863; width:110px; }
+.bouquet-mode .icon-btn { background:#f1f0e6; color:#50614b; border-color:#d3d8c7; border-radius:5px; font-size:11px; padding:7px 11px; }
+.bouquet-mode .canvas-area { background:radial-gradient(ellipse at center,#fffcf4 20%,#f7f4e9 90%); margin:0 24px 24px; border:1px solid #e2e0d1; border-radius:100px 100px 8px 8px; min-height:200px; }
+.bouquet-mode .canvas { width:min(94cqw,92cqh); height:min(94cqw,92cqh); margin-top:-14px; }
+.botanical-caption { position:absolute; bottom:14px; left:0; right:0; text-align:center; font-size:9px; letter-spacing:.2em; color:#9a9d88; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid #a88756; outline-offset:3px; }
+@media (max-width:760px) {
+  .bouquet-panel { width:230px; padding:20px; }
+  .bouquet-panel h1 { font-size:29px; }
+  .workspace-bar { flex-wrap:wrap; }
+  .bouquet-mode .workspace-name { display:none; }
+  .bouquet-mode .canvas-area { margin:0 10px 10px; }
+  .bouquet-mode .controls { padding:10px; }
+}
+@media (max-width:520px) {
+  .bouquet-mode { flex-direction:column; overflow-y:auto; }
+  .bouquet-panel { width:100%; overflow:visible; border-right:0; border-bottom:1px solid #dfdfcf; display:grid; grid-template-columns:1fr 1fr; gap:14px 18px; padding:20px; }
+  .atelier-mark,.eyebrow,.atelier-intro,.atelier-note { display:none; }
+  .bouquet-panel h1 { font-size:26px; }
+  .bouquet-slider { margin:0; }
+  .palette-preview { margin:0; align-items:center; }
+  .bloom-button { grid-column:1 / -1; }
+  .bouquet-mode .drawing-pane { flex:none; min-height:540px; }
+  .bouquet-mode .canvas-area { min-height:400px; }
+}
+
+/* Keep the studio focused on its controls and artwork. */
+.bouquet-panel h1 { margin-bottom:28px; }
+.workspace-bar { justify-content:flex-end; }
